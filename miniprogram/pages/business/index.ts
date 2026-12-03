@@ -52,12 +52,14 @@ Page({
     list: [] as typeof ALL_OPPS,
   },
   onShow() {
+    // 读取即清空：筛选只对紧接着的那一次 switchTab 生效，避免用户之后手动切到
+    // 商机 tab 时仍带着上一次的筛选（stale filter）。从资源大厅进入始终是「全部商机」。
     const filter = app.globalData.pendingBusinessFilter;
+    app.globalData.pendingBusinessFilter = null;
     const filtered = filter ? ALL_OPPS.filter((o) => o.enterpriseId === filter.enterpriseId) : ALL_OPPS;
     this.setData({
       filterTitle: describeBusinessFilter(filter),
       list: filtered,
     });
-    // 读取后不立即清空，便于截图核验；返回资源大厅再进入时由详情页覆写。
   },
 });

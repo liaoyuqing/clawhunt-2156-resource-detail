@@ -47,7 +47,10 @@
 
     <view class="card desc-card">
       <view class="section-title">资源描述</view>
-      <view class="desc {{descView.expanded ? 'desc--expanded' : 'desc--collapsed'}}" id="description">
+      <!-- 隐藏测量节点：与 .desc 完全相同的字号/行高/white-space/宽度，放全文用于真实布局测量 -->
+      <view class="desc-measure" id="desc-measure"><text>{{detail.description}}</text></view>
+      <view class="desc-measure" id="desc-probe-line">测</view>
+      <view class="desc {{descClamped ? 'desc--collapsed' : 'desc--expanded'}}" id="description">
         <text>{{detail.description}}</text>
       </view>
       <view class="desc-toggle" wx:if="{{descView.showToggle}}" id="desc-toggle" bindtap="onToggleDesc">

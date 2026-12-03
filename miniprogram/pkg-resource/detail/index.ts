@@ -10,6 +10,14 @@ const app = getApp<{
   globalData: { pendingBusinessFilter: unknown; lastConnectIntent: unknown };
 }>();
 
+const EMPTY_DESC_VIEW: DescriptionView = {
+  totalLines: 0,
+  overflows: false,
+  expanded: false,
+  showToggle: false,
+  source: "estimated",
+};
+
 interface DetailData {
   loading: boolean;
   notFound: boolean;
@@ -29,7 +37,7 @@ Page({
     emptyText: "资源不存在或已删除",
     detail: null,
     connectButton: null,
-    descView: { totalLines: 0, overflows: false, expanded: false, showToggle: false },
+    descView: { ...EMPTY_DESC_VIEW },
     descClamped: false,
     showIntent: false,
     gridClass: "grid",
@@ -59,16 +67,45 @@ Page({
     }
     const detail = res.data;
     const button = resolveConnectButton(detail.connectState);
-    const descView = resolveDescriptionView(detail.description, false, { widthUnits: 40, threshold: 10 });
     const imgCount = detail.images.length;
-    this.setData({
-      loading: false,
-      notFound: false,
-      detail,
-      connectButton: button,
-      descView,
-      descClamped: descView.overflows,
-      gridClass: imgCount === 1 ? "single" : "grid",
+    // 先把 detail 渲染出来（隐藏测量节点依赖 detail 渲染全文），再在回调里做真实测量
+    this.setData(
+      {
+        loading: false,
+        notFound: false,
+        detail,
+        connectButton: button,
+        descView: { ...EMPTY_DESC_VIEW },
+        descClamped: false,
+        gridClass: imgCount === 1 ? "single" : "grid",
+      },
+      () => this.measureDescription(detail.description)
+    );
+  },
+
+  /**
+   * 真实布局测量：量隐藏测量节点的全文高度与单行行高，
+   * visibleLines = round(contentHeight / lineHeight)，超过阈值才折叠。
+   * 若测量查询失败（拿不到高度/行高），回退到字符栅格估算（resolveDescriptionView 传 null）。
+   */
+  measureDescription(text: string) {
+    const query = wx.createSelectorQuery().in(this);
+    query.select("#desc-measure").boundingClientRect();
+    query.select("#desc-probe-line").boundingClientRect();
+    query.exec((res: WechatMiniprogram.BoundingClientRectCallbackResult[]) => {
+      const contentRect = res && res[0];
+      const lineRect = res && res[1];
+      const contentHeight = contentRect ? contentRect.height : 0;
+      const lineHeight = lineRect ? lineRect.height : 0;
+      let visibleLines: number | null = null;
+      if (typeof contentHeight === "number" && typeof lineHeight === "number" && lineHeight > 0) {
+        visibleLines = Math.round(contentHeight / lineHeight);
+      }
+      const descView = resolveDescriptionView(visibleLines, text, false, {
+        widthUnits: 40,
+        threshold: 10,
+      });
+      this.setData({ descView, descClamped: descView.overflows });
     });
   },
 
@@ -80,11 +117,10 @@ Page({
   },
 
   onToggleDesc() {
-    const detail = this.data.detail;
-    if (!detail) return;
-    const expanded = !this.data.descView.expanded;
-    const descView = resolveDescriptionView(detail.description, expanded, { widthUnits: 40, threshold: 10 });
-    this.setData({ descView, descClamped: descView.overflows && !descView.expanded });
+    const dv = this.data.descView;
+    if (!dv.showToggle) return;
+    const expanded = !dv.expanded;
+    this.setData({ descView: { ...dv, expanded }, descClamped: dv.overflows && !expanded });
   },
 
   onEnterpriseTap() {

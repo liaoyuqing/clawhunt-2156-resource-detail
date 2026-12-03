@@ -1,7 +1,7 @@
 # AC 与 9 条硬要求逐项核对（真实实测）
-# 生成时间：2026-12-04 00:06 +08:00
+# 生成时间：2026-12-04 01:05 +08:00
 # 字段固定为：AC | 状态项 | 期望值 | 实测值 | 证据文件
-# 实测来源：微信开发者工具模拟器（dsh-1）真实截图 + vitest 真实输出（20 条全通过）
+# 实测来源：微信开发者工具模拟器（dsh-1）真实截图 + vitest 真实输出（25 条全通过）
 
 AC | 状态项 | 期望值 | 实测值 | 证据文件
 AC1 | 底部按钮状态 can_connect | 文案「我想对接」，可点击，点击打开对接意向弹层 | 文案「我想对接」可点，弹层弹出（page data showIntent=true） | docs/screenshots/01-can-connect.png; docs/screenshots/10-intent-popup.png
@@ -10,13 +10,13 @@ AC1 | 底部按钮状态 own_resource | 文案「这是我的发布」，可点�
 AC1 | 底部按钮状态 need_auth | 文案「认证后可对接」，可点击，调用 ensureVerified | 文案一致，可点，点击触发 ensureVerified（wx.showModal） | docs/screenshots/04-need-auth.png
 AC1 | 底部按钮状态 closed | 文案「资源已下架」，不可点击 | 文案一致，disabled=true，enabled=false | docs/screenshots/05-closed.png; docs/checks/unit.log
 AC1 | 资源不存在 404 空态 | 显示 no-data 空态与「返回资源大厅」按钮 | 显示 t-empty「资源不存在或已删除」+「返回资源大厅」按钮 | docs/screenshots/06-not-found.png
-AC2 | 描述折叠 | 描述超过 10 行时折叠，显示「展开」 | 估算 16 行 > 10，折叠显示 3 行省略 + 「展开」 | docs/screenshots/07-description-collapsed.png
-AC2 | 描述展开 | 点「展开」后展示全文并出现「收起」 | 点击后展示全文，出现「收起」 | docs/screenshots/08-description-expanded.png
-AC3 | 企业卡片跳商机并筛选 | 点击企业卡片进入商机 tab，且按该企业筛选 | 点击后 route=pages/business/index，filter=ent-0001，列表 n=1，标题「筛选：青禾智造科技（虚构）」 | docs/screenshots/09-business-filtered.png; docs/checks/unit.log
+AC2 | 描述折叠 | 描述显示行数超过 10 行时折叠，仅显示前 3 行并出现「展开」 | 隐藏测量节点实测：contentHeight/lineHeight 得 visibleLines=22（source=measured），>10 触发折叠，descClamped=true，显示「展开」 | docs/screenshots/07-description-collapsed.png; docs/checks/unit.log
+AC2 | 描述展开 | 点「展开」后展示全文并出现「收起」 | 点击后 descClamped=false 展示全文，出现「收起」 | docs/screenshots/08-description-expanded.png
+AC3 | 企业卡片跳商机并筛选 | 点击企业卡片进入商机 tab，且按该企业筛选 | 点击后 route=pages/business/index，filter=ent-0001，列表 n=1，标题「筛选：青禾智造科技（虚构）」；商机页 onShow 读完即置 null（不残留） | docs/screenshots/09-business-filtered.png; docs/checks/unit.log
 HR1 | 5 种 connect_state 文案与行为 | 五种状态文案/行为按原文 | 逐态实测见上 AC1 各行；connect-state 单测 7 条通过 | docs/checks/unit.log; miniprogram/logic/connect-state.ts
 HR2 | 顶部信息：类型/分类标签、标题、发布时间与有效期、浏览量 | 全部展示 | 类型「产业资源」、分类「厂房场地/路演空间」、标题、发布于、有效期至、浏览 1286 均展示 | docs/screenshots/01-can-connect.png
 HR3 | 图片九宫格 + wx.previewImage | 九宫格排列，点击预览 | 5 图三列九宫格，点击调用 wx.previewImage(current,urls) | docs/screenshots/01-can-connect.png; miniprogram/pkg-resource/detail/index.ts
-HR4 | 描述保留换行、超 10 行折叠可展开 | 保留换行，折叠阈值 10 行 | white-space:pre-wrap 保留换行；阈值常量=10，单测覆盖 10/11 行边界 | docs/screenshots/07-description-collapsed.png; docs/screenshots/08-description-expanded.png; docs/checks/unit.log
+HR4 | 描述保留换行、超 10 行折叠可展开 | 保留换行，折叠阈值 10 行 | white-space:pre-wrap 保留换行；真实测量行数判定（22 行折叠）；阈值常量=10，单测覆盖 10/11 行边界与高度法 | docs/screenshots/07-description-collapsed.png; docs/screenshots/08-description-expanded.png; docs/checks/unit.log
 HR5 | 行业标签 + 发布企业卡片（enterprise-card normal） | 行业标签展示；企业卡片 size=normal，点击回商机 tab 带筛选 | 行业标签 3 个；enterprise-card size=normal；点击跳转并筛选 | docs/screenshots/04-need-auth.png; docs/screenshots/09-business-filtered.png
 HR6 | 404 no-data 空态 + 返回资源大厅 | 空态 + 按钮可返回资源大厅 | t-empty 空态 + 「返回资源大厅」按钮（wx.switchTab 到资源大厅） | docs/screenshots/06-not-found.png
 HR7 | onShareAppMessage 标题/首图/默认封面 | 标题=资源标题，图=首图，无图用默认封面 | 单测验证：有图取首图；无图用 /assets/share-default.png；标题=资源标题 | docs/checks/unit.log; miniprogram/logic/share.ts
@@ -24,4 +24,4 @@ HR8 | 页面不展示任何联系方式 | 无手机号/微信/邮箱/地址等�
 HR9 | 截图覆盖 5 态 + 404 + 折叠/展开 | 截图真实覆盖全部要求状态 | 开发者工具模拟器实拍 10 张（含 5 态、404、折叠、展开、筛选、弹层） | docs/screenshots/
 
 # 备注：截图均为开发者工具模拟器 simulator_screenshot 实拍，未使用设计稿或手绘。
-# 单测：4 个测试文件 20 条用例全通过，typecheck exit=0，详见 docs/checks/unit.log。
+# 单测：4 个测试文件 25 条用例全通过，typecheck exit=0，详见 docs/checks/unit.log。

@@ -1,5 +1,5 @@
 ﻿# Unit / typecheck log
-# generated at 2026-12-04T00:09:14.0689415+08:00
+# generated at 2026-12-04T01:01:58.0171376+08:00
 
 ## 1) TypeScript typecheck: npx tsc --noEmit -p tsconfig.json
 
@@ -17,13 +17,6 @@ At line:1 char:1
 
  RUN  v1.6.1 E:/AI接单/Clawhunt-2/delivery/work/2156/repo
 
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 阈值常量为 10
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 恰好 10 行不折叠
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 11 行触发折叠并显示展开
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 展开后 expanded=true
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 自动换行同样计入行数
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 保留换行：空行也计入
- ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 短描述不折叠
  ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > can_connect 文案=我想对接 可点=true
  ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > requested 文案=已提交意向，查看进度 可点=true
  ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > own_resource 文案=这是我的发布 可点=true
@@ -37,12 +30,24 @@ At line:1 char:1
  ✓ tests/share.test.ts > 分享参数 > id 会做 URL 编码
  ✓ tests/business-nav.test.ts > 企业卡片跳商机并带筛选 > 导航计划指向商机 tab 且携带企业筛选
  ✓ tests/business-nav.test.ts > 企业卡片跳商机并带筛选 > 筛选标题文案正确
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 阈值常量为 10
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：恰好 10 行不折叠
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：11 行触发折叠并显示展开
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：展开后 expanded=true
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：自动换行同样计入行数
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：保留换行，空行也计入
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > fallback 估算：短描述不折叠
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 真实测量优先于估算：source=measured
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > decideOverflow：10 行不折叠，11 行折叠（阈值 10）
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > decideOverflow：正好阈值不超，阈值+1 超
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > decideOverflowByHeight：由真实高度/行高算 visibleLines 再判定
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > decideOverflowByHeight：行高非法（0）时安全返回不折叠
 
  Test Files  4 passed (4)
-      Tests  20 passed (20)
-   Start at  00:09:17
-   Duration  386ms (transform 124ms, setup 0ms, collect 187ms, tests 12ms, environment 1ms, prepare 450ms)
+      Tests  25 passed (25)
+   Start at  01:02:06
+   Duration  904ms (transform 399ms, setup 0ms, collect 558ms, tests 22ms, environment 1ms, prepare 1.74s)
 test exit code = 0
 
 ## Summary
-typecheck exit=0 ; test exit=0 ; 4 test files, 20 tests passed
+typecheck exit=0 ; test exit=0 ; 4 test files, 25 tests passed

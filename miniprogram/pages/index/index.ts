@@ -13,6 +13,9 @@ Page({
     list: [] as Array<{ id: string; title: string; typeLabel: string; categoryLabel: string; images: string[]; connectLabel: string }>,
   },
   onShow() {
+    // 从资源大厅进入商机，始终应是「全部商机」：清掉任何残留筛选。
+    const app = getApp<{ globalData: { pendingBusinessFilter: unknown } }>();
+    app.globalData.pendingBusinessFilter = null;
     const list = Object.values(MOCK_RESOURCES).map((r) => ({
       id: r.id,
       title: r.title,
