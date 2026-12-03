@@ -1,0 +1,19 @@
+{
+  "name": "clawhunt-2156-resource-detail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resource detail subpackage page (pkg-resource/detail) for a member-space WeChat mini program. All data is fictional mock data.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --reporter=verbose",
+    "test:log": "vitest run --reporter=verbose"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.3.1",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.9.0"
+  }
+}

@@ -1,0 +1,12 @@
+<view class="ec ec--{{size}}" bindtap="onTap" hover-class="ec--hover">
+  <image class="ec__logo" src="{{enterprise.logo}}" mode="aspectFill" />
+  <view class="ec__main">
+    <view class="ec__name">{{enterprise.name}}</view>
+    <view class="ec__tags">
+      <t-tag size="small" variant="light" theme="primary">{{enterprise.industry}}</t-tag>
+      <t-tag size="small" variant="light" theme="warning">{{enterprise.memberLevel}}</t-tag>
+    </view>
+    <view class="ec__sub">发布企业 · 点击查看该企业商机</view>
+  </view>
+  <t-icon name="chevron-right" size="40rpx" color="#c0c4cc" />
+</view>

@@ -1,0 +1,3 @@
+.stub { padding: 80rpx 40rpx; }
+.stub__title { font-size: 36rpx; font-weight: 700; margin-bottom: 20rpx; }
+.stub__desc { font-size: 28rpx; color: #6b7280; line-height: 1.7; }

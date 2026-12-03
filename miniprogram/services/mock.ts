@@ -1,0 +1,121 @@
+import type { ResourceDetail } from "../logic/types";
+
+/**
+ * 虚构 mock 数据。
+ * 所有企业名称、图片、描述均为编造，用于页面演示与截图取证。
+ * key 为资源 id；connectState 覆盖 5 种状态，另有 not-found 用于 404 空态。
+ */
+export const MOCK_RESOURCES: Record<string, ResourceDetail> = {
+  "res-can-connect": {
+    id: "res-can-connect",
+    typeLabel: "产业资源",
+    categoryLabel: "厂房场地 / 路演空间",
+    title: "城东产业园·多功能路演厅（虚构示范）",
+    publishedAt: "2026-11-18 10:24",
+    validUntil: "2026-12-31",
+    viewCount: 1286,
+    images: [
+      "/assets/resource-1.png",
+      "/assets/resource-2.png",
+      "/assets/resource-3.png",
+      "/assets/resource-4.png",
+      "/assets/resource-5.png",
+    ],
+    description: "【资源概述】\n本资源为虚构示范数据，用于演示会员空间平台的资源详情页展示效果。所有企业名称、联系方式与业务信息均为编造，不对应任何真实主体。\n\n【可用范围】\n1. 场地可用于产品发布、行业沙龙与小型路演，容纳人数约为 60 人；\n2. 配套基础灯光与音响，需提前三个工作日预约；\n3. 使用时段为工作日的 09:00 至 18:00，节假日另行协商；\n4. 现场禁止明火与高噪音作业，具体以场地管理方公示为准。\n\n【合作方式】\n支持按次、按周与按季度三种合作档位，具体价格以双方另行签署的协议为准。本页不展示任何联系方式，如需对接请使用页面底部的对接入口。\n\n【补充说明】\n以上信息仅为页面演示所需的虚构内容，用于验证描述文本超过十行时的折叠与展开交互是否正常。",
+    industryTags: ["智能制造", "供应链服务", "会员专享"],
+    enterprise: {
+      id: "ent-0001",
+      name: "青禾智造科技（虚构）",
+      industry: "智能制造",
+      memberLevel: "金卡会员",
+      logo: "/assets/resource-2.png",
+    },
+    connectState: "can_connect",
+  },
+  "res-requested": {
+    id: "res-requested",
+    typeLabel: "产业资源",
+    categoryLabel: "供应链 / 仓储物流",
+    title: "临港仓储周转区·季度租位（虚构示范）",
+    publishedAt: "2026-11-12 09:05",
+    validUntil: "2026-12-20",
+    viewCount: 642,
+    images: ["/assets/resource-2.png", "/assets/resource-3.png"],
+    description: "【资源说明】\n本资源为虚构示范数据。可用于短期仓储周转，面积约 200 平方米，层高 4.5 米，具备基础消防设施。\n【备注】所有信息均为编造，仅用于页面演示。",
+    industryTags: ["仓储物流", "供应链服务"],
+    enterprise: {
+      id: "ent-0002",
+      name: "启航物流服务（虚构）",
+      industry: "仓储物流",
+      memberLevel: "银卡会员",
+      logo: "/assets/resource-3.png",
+    },
+    connectState: "requested",
+    statusHint: "已于 2026-11-20 提交对接意向，可在「我的对接」查看进度",
+  },
+  "res-own": {
+    id: "res-own",
+    typeLabel: "产业资源",
+    categoryLabel: "设备共享 / 加工中心",
+    title: "精密加工中心·五轴设备共享（虚构示范）",
+    publishedAt: "2026-11-08 16:40",
+    validUntil: "2027-01-15",
+    viewCount: 2130,
+    images: ["/assets/resource-4.png", "/assets/resource-5.png", "/assets/resource-6.png"],
+    description: "【资源说明】\n本资源为虚构示范数据。可用于短期仓储周转，面积约 200 平方米，层高 4.5 米，具备基础消防设施。\n【备注】所有信息均为编造，仅用于页面演示。",
+    industryTags: ["装备制造", "共享制造"],
+    enterprise: {
+      id: "ent-0003",
+      name: "恒信精工（虚构）",
+      industry: "装备制造",
+      memberLevel: "金卡会员",
+      logo: "/assets/resource-4.png",
+    },
+    connectState: "own_resource",
+  },
+  "res-need-auth": {
+    id: "res-need-auth",
+    typeLabel: "产业资源",
+    categoryLabel: "渠道资源 / 分销网络",
+    title: "华东区渠道分销网络（虚构示范）",
+    publishedAt: "2026-11-03 11:12",
+    validUntil: "2026-12-28",
+    viewCount: 877,
+    images: ["/assets/resource-5.png", "/assets/resource-6.png"],
+    description: "【资源说明】\n本资源为虚构示范数据。可用于短期仓储周转，面积约 200 平方米，层高 4.5 米，具备基础消防设施。\n【备注】所有信息均为编造，仅用于页面演示。",
+    industryTags: ["渠道分销", "会员专享"],
+    enterprise: {
+      id: "ent-0004",
+      name: "拓远商贸（虚构）",
+      industry: "商贸流通",
+      memberLevel: "普通会员",
+      logo: "/assets/resource-5.png",
+    },
+    connectState: "need_auth",
+    statusHint: "完成企业实名认证后即可发起对接",
+  },
+  "res-closed": {
+    id: "res-closed",
+    typeLabel: "产业资源",
+    categoryLabel: "厂房场地 / 办公空间",
+    title: "北岸联合办公工位（已下架·虚构示范）",
+    publishedAt: "2026-10-21 14:30",
+    validUntil: "2026-11-30",
+    viewCount: 451,
+    images: ["/assets/resource-6.png"],
+    description: "【资源说明】\n本资源为虚构示范数据。可用于短期仓储周转，面积约 200 平方米，层高 4.5 米，具备基础消防设施。\n【备注】所有信息均为编造，仅用于页面演示。",
+    industryTags: ["办公空间", "会员专享"],
+    enterprise: {
+      id: "ent-0005",
+      name: "北岸空间运营（虚构）",
+      industry: "空间运营",
+      memberLevel: "银卡会员",
+      logo: "/assets/resource-6.png",
+    },
+    connectState: "closed",
+    statusHint: "该资源已下架，暂不可发起对接",
+  },
+};
+
+/** 未知 id 的兜底错误文案，用于 404 空态 */
+export const NOT_FOUND_MESSAGE = "资源不存在或已删除";

@@ -1,0 +1,86 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.loading { padding: 200rpx 0; text-align: center; color: #9aa0a8; font-size: 28rpx; }
+
+.hero {
+  background: #ffffff;
+  padding: 28rpx 28rpx 24rpx;
+}
+.tag-row { display: flex; gap: 12rpx; align-items: center; }
+.tag-row--wrap { flex-wrap: wrap; }
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1f2329;
+  margin: 18rpx 0 14rpx;
+}
+.meta { display: flex; align-items: center; flex-wrap: wrap; color: #9aa0a8; font-size: 24rpx; }
+.meta__dot { margin: 0 12rpx; }
+.meta__views { display: flex; align-items: center; gap: 6rpx; }
+
+.images-card { padding: 20rpx; }
+.grid { display: flex; flex-wrap: wrap; gap: 8rpx; }
+.grid--single { display: block; }
+.grid__cell {
+  width: calc((100% - 16rpx) / 3);
+  aspect-ratio: 1 / 1;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #eef1f5;
+}
+.grid--single .grid__cell { width: 100%; aspect-ratio: 16 / 10; }
+.grid__img { width: 100%; height: 100%; display: block; }
+
+.desc-card { }
+.desc {
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #4a5058;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.desc--collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 10;
+  overflow: hidden;
+}
+.desc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  margin-top: 16rpx;
+  color: #2b6de5;
+  font-size: 26rpx;
+}
+
+.status-hint {
+  margin: 0 24rpx;
+  padding: 18rpx 24rpx;
+  background: #fff7e8;
+  color: #b26a00;
+  font-size: 24rpx;
+  border-radius: 12rpx;
+}
+
+.bottom-spacer { height: 140rpx; }
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  box-shadow: 0 -2rpx 12rpx rgba(31, 35, 41, 0.06);
+  z-index: 10;
+}
+
+.empty-wrap { padding: 160rpx 40rpx 0; }
+.empty-btn { margin-top: 60rpx; }
+
+.intent-popup { padding: 40rpx 32rpx calc(32rpx + env(safe-area-inset-bottom)); }
+.intent-popup__title { font-size: 34rpx; font-weight: 600; text-align: center; margin-bottom: 20rpx; }
+.intent-popup__body { font-size: 26rpx; color: #4a5058; line-height: 1.7; }
+.intent-popup__actions { display: flex; gap: 24rpx; margin-top: 32rpx; }
+.intent-popup__actions t-button { flex: 1; }

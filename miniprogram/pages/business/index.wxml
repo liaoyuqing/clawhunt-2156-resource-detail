@@ -1,0 +1,17 @@
+<view class="biz">
+  <view class="biz__bar">
+    <view class="biz__filter" id="business-filter">{{filterTitle}}</view>
+    <view class="biz__count">共 {{list.length}} 条</view>
+  </view>
+  <view class="biz__list">
+    <view class="opp" wx:for="{{list}}" wx:key="id">
+      <view class="opp__top">
+        <view class="opp__title">{{item.title}}</view>
+        <t-tag size="small" variant="light" theme="success">{{item.type}}</t-tag>
+      </view>
+      <view class="opp__ent">{{item.enterpriseName}}</view>
+      <view class="opp__amount">{{item.amount}}</view>
+    </view>
+    <view class="biz__empty" wx:if="{{list.length === 0}}">该企业暂无商机</view>
+  </view>
+</view>

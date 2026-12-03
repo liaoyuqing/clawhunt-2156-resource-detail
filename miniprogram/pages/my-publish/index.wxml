@@ -1,0 +1,4 @@
+<view class="stub">
+  <view class="stub__title">我的发布</view>
+  <view class="stub__desc">这里展示我发布的资源（演示页，真实逻辑属发布工单）。</view>
+</view>

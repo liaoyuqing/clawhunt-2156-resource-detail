@@ -1,0 +1,11 @@
+.biz { padding: 24rpx; }
+.biz__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
+.biz__filter { font-size: 28rpx; font-weight: 600; color: #2b6de5; }
+.biz__count { font-size: 24rpx; color: #9aa0a8; }
+.biz__list { display: flex; flex-direction: column; gap: 18rpx; }
+.opp { background: #fff; border-radius: 20rpx; padding: 24rpx; }
+.opp__top { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.opp__title { font-size: 30rpx; font-weight: 600; color: #1f2329; flex: 1; min-width: 0; }
+.opp__ent { font-size: 24rpx; color: #6b7280; margin: 12rpx 0; }
+.opp__amount { font-size: 26rpx; color: #e37318; font-weight: 600; }
+.biz__empty { text-align: center; color: #9aa0a8; padding: 120rpx 0; font-size: 26rpx; }

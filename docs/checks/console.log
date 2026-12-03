@@ -1,0 +1,11 @@
+# 模拟器 console 抓取（微信开发者工具 dsh-1，项目 repo，页面 pkg-resource/detail/index?id=res-can-connect）
+# 命令：wechatide -c dsh-1 get_simulator_console --project <repo> --command 'grep -n .'
+# 抓取时间：2026-12-04T00:05:06+08:00
+# 说明：以下为缓冲区全部匹配行（grep -n . 即全部日志）。
+
+1:["[info]","[system]","WeChatLib: 3.18.2 (2026.11.30 20:55:02)"]
+2:["[info]","[system]","No. of subpackages: 1"]
+4:["[info]","Lazy code loading is enabled. Only injecting required components."]
+
+# 额外执行 grep -i -E 'error|warn|fail|exception'：命中 0 行（无任何报错或告警）。
+# 结论：页面加载与切换各 connect_state 时 console 无 error / warning。

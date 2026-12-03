@@ -1,0 +1,16 @@
+<view class="hall">
+  <view class="hall__head">
+    <view class="hall__title">资源大厅</view>
+    <view class="hall__sub">精选会员企业发布的产业资源（全部为虚构示范数据）</view>
+  </view>
+  <view class="hall__list">
+    <view class="res" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen">
+      <image class="res__thumb" src="{{item.images[0]}}" mode="aspectFill" />
+      <view class="res__body">
+        <view class="res__title">{{item.title}}</view>
+        <view class="res__meta">{{item.typeLabel}} · {{item.categoryLabel}}</view>
+        <t-tag size="small" variant="light" theme="primary">{{item.connectLabel}}</t-tag>
+      </view>
+    </view>
+  </view>
+</view>

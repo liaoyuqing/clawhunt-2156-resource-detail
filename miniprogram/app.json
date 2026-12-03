@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/business/index",
+    "pages/my-connect/index",
+    "pages/my-publish/index"
+  ],
+  "subPackages": [
+    {
+      "root": "pkg-resource",
+      "name": "resource",
+      "pages": [
+        "detail/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "会员空间",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#2b6de5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "资源大厅"
+      },
+      {
+        "pagePath": "pages/business/index",
+        "text": "商机"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

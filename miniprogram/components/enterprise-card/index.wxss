@@ -1,0 +1,28 @@
+.ec {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  gap: 20rpx;
+}
+.ec--hover { background: #f2f4f7; }
+.ec--normal { min-height: 132rpx; }
+.ec__logo {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  background: #eef1f5;
+  flex: 0 0 auto;
+}
+.ec__main { flex: 1 1 auto; min-width: 0; }
+.ec__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ec__tags { display: flex; gap: 12rpx; margin: 10rpx 0 6rpx; }
+.ec__sub { font-size: 22rpx; color: #9aa0a8; }

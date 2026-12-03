@@ -1,0 +1,4 @@
+<view class="stub">
+  <view class="stub__title">我的对接</view>
+  <view class="stub__desc">这里展示我提交的对接意向与进度（演示页，真实逻辑属对接工单）。</view>
+</view>

@@ -1,0 +1,103 @@
+<view class="page">
+  <block wx:if="{{loading}}">
+    <view class="loading">加载中…</view>
+  </block>
+
+  <block wx:elif="{{notFound}}">
+    <view class="empty-wrap" id="not-found">
+      <t-empty icon="error-circle" description="{{emptyText}}"></t-empty>
+      <view class="empty-btn">
+        <t-button theme="primary" size="large" block bind:tap="onBackToHall" id="back-to-hall">返回资源大厅</t-button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="hero">
+      <view class="tag-row">
+        <t-tag theme="primary" variant="light" size="medium">{{detail.typeLabel}}</t-tag>
+        <t-tag theme="default" variant="light" size="medium">{{detail.categoryLabel}}</t-tag>
+      </view>
+      <view class="title" id="resource-title">{{detail.title}}</view>
+      <view class="meta">
+        <text class="meta__item">发布于 {{detail.publishedAt}}</text>
+        <text class="meta__dot">·</text>
+        <text class="meta__item">有效期至 {{detail.validUntil}}</text>
+        <text class="meta__dot">·</text>
+        <view class="meta__item meta__views">
+          <t-icon name="browse" size="28rpx" color="#9aa0a8"></t-icon>
+          <text>{{detail.viewCount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card images-card" wx:if="{{detail.images.length > 0}}">
+      <view class="grid grid--{{gridClass}}">
+        <view
+          class="grid__cell"
+          wx:for="{{detail.images}}"
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="onPreviewImage"
+        >
+          <image class="grid__img" src="{{item}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+
+    <view class="card desc-card">
+      <view class="section-title">资源描述</view>
+      <view class="desc {{descView.expanded ? 'desc--expanded' : 'desc--collapsed'}}" id="description">
+        <text>{{detail.description}}</text>
+      </view>
+      <view class="desc-toggle" wx:if="{{descView.showToggle}}" id="desc-toggle" bindtap="onToggleDesc">
+        <text>{{descView.expanded ? '收起' : '展开'}}</text>
+        <t-icon name="{{descView.expanded ? 'chevron-up' : 'chevron-down'}}" size="28rpx" color="#2b6de5"></t-icon>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{detail.industryTags.length > 0}}">
+      <view class="section-title">行业标签</view>
+      <view class="tag-row tag-row--wrap">
+        <t-tag wx:for="{{detail.industryTags}}" wx:key="*this" theme="default" variant="outline" size="medium">{{item}}</t-tag>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">发布企业</view>
+      <enterprise-card
+        id="enterprise-card"
+        enterprise="{{detail.enterprise}}"
+        size="normal"
+        bind:click="onEnterpriseTap"
+      />
+    </view>
+
+    <view class="status-hint" wx:if="{{detail.statusHint}}">{{detail.statusHint}}</view>
+    <view class="bottom-spacer"></view>
+
+    <view class="action-bar" wx:if="{{connectButton}}">
+      <t-button
+        id="connect-button"
+        theme="{{connectButton.enabled ? 'primary' : 'default'}}"
+        size="large"
+        block
+        disabled="{{!connectButton.enabled}}"
+        bind:tap="onConnectTap"
+      >{{connectButton.text}}</t-button>
+    </view>
+  </block>
+
+  <t-popup visible="{{showIntent}}" placement="bottom" bind:visible-change="onIntentPopupChange">
+    <view class="intent-popup">
+      <view class="intent-popup__title">对接意向</view>
+      <view class="intent-popup__body">
+        对接意向弹层由「对接工单」提供，本页仅抛出对接事件。演示环境展示该弹层以验证按钮点击链路。
+      </view>
+      <view class="intent-popup__actions">
+        <t-button theme="default" size="medium" bind:tap="onIntentCancel">取消</t-button>
+        <t-button theme="primary" size="medium" bind:tap="onIntentConfirm">确认</t-button>
+      </view>
+    </view>
+  </t-popup>
+</view>

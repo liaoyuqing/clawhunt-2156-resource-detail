@@ -1,0 +1,48 @@
+﻿# Unit / typecheck log
+# generated at 2026-12-04T00:09:14.0689415+08:00
+
+## 1) TypeScript typecheck: npx tsc --noEmit -p tsconfig.json
+
+typecheck exit code = 0
+
+## 2) Unit tests: npx vitest run --reporter=verbose
+node.exe : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cj
+s-node-api-deprecated for more details.[39m
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v1.6.1 E:/AI接单/Clawhunt-2/delivery/work/2156/repo
+
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 阈值常量为 10
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 恰好 10 行不折叠
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 11 行触发折叠并显示展开
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 展开后 expanded=true
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 自动换行同样计入行数
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 保留换行：空行也计入
+ ✓ tests/description.test.ts > 描述折叠阈值 10 行 > 短描述不折叠
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > can_connect 文案=我想对接 可点=true
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > requested 文案=已提交意向，查看进度 可点=true
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > own_resource 文案=这是我的发布 可点=true
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > need_auth 文案=认证后可对接 可点=true
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > closed 文案=资源已下架 可点=false
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > closed 态不可点击
+ ✓ tests/connect-state.test.ts > connect_state -> 按钮文案/可点性 > 未知状态兜底为不可点击
+ ✓ tests/share.test.ts > 分享参数 > 标题=资源标题，图=首张图片
+ ✓ tests/share.test.ts > 分享参数 > 无图片时使用默认封面
+ ✓ tests/share.test.ts > 分享参数 > 详情为空时也返回默认封面与标题
+ ✓ tests/share.test.ts > 分享参数 > id 会做 URL 编码
+ ✓ tests/business-nav.test.ts > 企业卡片跳商机并带筛选 > 导航计划指向商机 tab 且携带企业筛选
+ ✓ tests/business-nav.test.ts > 企业卡片跳商机并带筛选 > 筛选标题文案正确
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  00:09:17
+   Duration  386ms (transform 124ms, setup 0ms, collect 187ms, tests 12ms, environment 1ms, prepare 450ms)
+test exit code = 0
+
+## Summary
+typecheck exit=0 ; test exit=0 ; 4 test files, 20 tests passed
