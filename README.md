@@ -21,7 +21,7 @@ repo/
 │  ├─ components/enterprise-card/          发布企业卡片（size=normal）
 │  ├─ logic/                               纯 TS 逻辑（可单测，不依赖 wx）
 │  │  ├─ connect-state.ts                  connect_state → 按钮文案/可点性
-│  │  ├─ description.ts                    描述折行估算 + 10 行折叠判定
+│  │  ├─ description.ts                    描述折叠判定（真实测量优先，估算兜底）
 │  │  ├─ share.ts                          分享参数（标题/首图/默认封面）
 │  │  ├─ business-nav.ts                   企业卡片→商机筛选导航计划
 │  │  └─ types.ts                          领域类型
@@ -31,7 +31,7 @@ repo/
 │  │  └─ auth.ts                           ensureVerified 认证对接点
 │  ├─ assets/                              合成示意 PNG（无真实照片）
 │  └─ miniprogram_npm/tdesign-miniprogram/ TDesign 组件（已构建，随仓库提交）
-├─ tests/                                  vitest 纯 TS 单测（20 条）
+├─ tests/                                  vitest 纯 TS 单测（25 条）
 ├─ docs/
 │  ├─ screenshots/                         开发者工具实拍截图（真实）
 │  └─ checks/                              unit.log / ac-states.log / console.log / network.log
@@ -47,10 +47,10 @@ repo/
 ```bash
 npm install
 npm run typecheck      # tsc --noEmit，预期 EXIT 0
-npm test               # vitest run，预期 4 文件 20 用例全通过
+npm test               # vitest run，预期 4 文件 25 用例全通过
 ```
 
-实测输出见 [docs/checks/unit.log](docs/checks/unit.log)：typecheck exit=0，测试 20 passed。
+实测输出见 [docs/checks/unit.log](docs/checks/unit.log)：typecheck exit=0，测试 25 passed。
 
 ### 2. 在微信开发者工具中运行
 
@@ -69,6 +69,9 @@ npm test               # vitest run，预期 4 文件 20 用例全通过
   `{ code: 0, data: ResourceDetail, message: "ok" }`，字段口径见 `logic/types.ts`。
   在 `services/api.ts` 内把注释的 `wx.request` 实现替换 mock 即可。
 - 认证：`services/auth.ts` 的 `ensureVerified()` 为对接点，真实环境接企业实名认证流程。
+- 企业筛选传参：微信 `switchTab` 不支持 query，故经 `getApp().globalData.pendingBusinessFilter` 传递；
+  商机页 `onShow` **读取后立即置 null**（读取即清空），资源大厅 `onShow` 亦会清空，保证用户之后手动
+  切到商机 tab 时一定是「全部商机」，不残留上一次筛选。
 - 对接意向弹层：本页仅通过 `showIntent` 与 `globalData.lastConnectIntent` 抛出对接事件，
   真实弹层由「对接工单」页面实现（本单不含）。
 
@@ -110,15 +113,19 @@ console/network 见 [docs/checks/console.log](docs/checks/console.log)、[docs/c
 | 命令 | 结果 |
 | --- | --- |
 | `npm run typecheck` | EXIT 0 |
-| `npm test` | 4 文件 20 用例全通过 |
+| `npm test` | 4 文件 25 用例全通过 |
 
-用例分组：connect_state→文案/可点性（7）、描述折叠阈值 10 行（7）、分享参数（4）、企业筛选导航（2）。
+用例分组：connect_state→文案/可点性（7）、描述折叠（估算兜底 7 + 真实测量优先 1 + `decideOverflow` 2 + `decideOverflowByHeight` 2 = 12）、分享参数（4）、企业筛选导航（2），合计 25。
 
 ## 对接点与边界
 
 - 微信 `switchTab` 不允许携带 query，故企业筛选经 `getApp().globalData.pendingBusinessFilter` 传递，
-  商机页 `onShow` 读取；这是平台限制下的标准做法，见 `logic/business-nav.ts` 注释。
+  商机页 `onShow` 读取后立即清空（不残留）；这是平台限制下的标准做法，见 `logic/business-nav.ts` 注释。
 - 图片为合成渐变示意图，正式环境替换为对象存储 URL；`wx.previewImage` 传本地/网络路径均可。
-- 描述折叠用「等宽字符栅格」估算总行数（`logic/description.ts`），保证 setData 前可判定，且便于单测；
-  CSS 侧用 `-webkit-line-clamp: 10` 兜底视觉折叠。
+- 描述折叠优先用**真实测量**：`.desc` 旁有隐藏测量节点 `#desc-measure`（与正文同宽/同字号/同行高，
+  承载全文）与 `#desc-probe-line`（单行），页面用 `wx.createSelectorQuery().in(this).boundingClientRect()`
+  取两者高度，`visibleLines = Math.round(contentHeight / lineHeight)`，再由纯函数
+  `decideOverflow(visibleLines, 10)` 判定是否折叠（>10 折叠）。测量不可用（如节点未渲染）时回退到
+  「等宽字符栅格」估算（`measureWrappedLines`），两条路径均可在 `docs/checks/unit.log` 的用例中看到。
+  CSS 侧另用 `-webkit-line-clamp: 10` 兜底视觉折叠。
 - 未接入真实后端、未接认证服务、未实现对接弹层业务（均为其他工单范围），README 已标注对接点。
