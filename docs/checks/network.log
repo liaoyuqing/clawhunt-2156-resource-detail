@@ -1,10 +1,11 @@
 # 模拟器 network 抓取（微信开发者工具 dsh-1，项目 repo，页面 pkg-resource/detail/index?id=res-can-connect）
 # 命令：wechatide -c dsh-1 get_simulator_network --project <repo> --command 'grep -n .'
-# 抓取时间：2026-12-04T00:05:06+08:00
+# 抓取时间：2026-12-04T01:23:30+08:00（第 2 版重新编译取证）
 # 说明：本工程数据全部来自 services/mock.ts，未发起任何业务后端请求。
 # 网络缓冲区内仅出现微信工具链自身的系统遥测上报（report-online.sh.wxgateway.com/SdkReport），
-# 与业务无关；为避免泄漏工具内部令牌，此处只记录其存在与域名，不粘贴请求头。
+# 与业务无关；为避免泄漏工具内部令牌，此处只记录其存在与域名，不粘贴请求头与请求体。
 
-HTTP_REQUEST POST https://report-online.sh.wxgateway.com/SdkReport  (WeChat SDK 系统遥测, 非业务请求)
+HTTP_REQUEST  POST https://report-online.sh.wxgateway.com/SdkReport   (WeChat SDK 系统遥测, 非业务请求)
+HTTP_RESPONSE POST https://report-online.sh.wxgateway.com/SdkReport   200, 79ms
 
 # 结论：应用侧业务请求数 = 0（mock 层，无外部接口调用），符合「接口先用 mock」。
